@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kivi, paperi, sakset</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+    fieldset { border: 1px solid #bbb; margin: 1rem 0; padding: 1rem; }
+    label { display: inline-block; margin: 0.4rem 1rem 0.4rem 0; }
+    button { cursor: pointer; margin: 0.4rem 0.4rem 0.4rem 0; padding: 0.5rem 0.8rem; }
+    .score { font-size: 1.2rem; font-weight: bold; }
+    .error { color: #a00; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kivi, paperi, sakset</h1>
+
+    {% if peli is none %}
+      <h2>Valitse pelimuoto</h2>
+      <form action="{{ url_for('uusi_peli') }}" method="post">
+        {% for tunnus, nimi in pelimuodot.items() %}
+          <button type="submit" name="pelimuoto" value="{{ tunnus }}" id="mode-{{ tunnus }}">
+            {{ nimi }}
+          </button>
+        {% endfor %}
+      </form>
+    {% else %}
+      <h2 id="game-mode">{{ pelimuodot[peli.pelimuoto] }}</h2>
+      <p class="score" id="score">
+        Pelitilanne: {{ peli.tuomari.ekan_pisteet }} - {{ peli.tuomari.tokan_pisteet }}
+      </p>
+      <p id="ties">Tasapelit: {{ peli.tuomari.tasapelit }}</p>
+
+      {% if peli.edellinen_kierros %}
+        <p id="last-round">
+          Pelaaja 1: {{ peli.edellinen_kierros.ekan_siirto }},
+          {% if peli.pelimuoto == "a" %}pelaaja 2{% else %}tietokone{% endif %}:
+          {{ peli.edellinen_kierros.tokan_siirto }}.
+          {{ peli.edellinen_kierros.tulos }}.
+        </p>
+      {% endif %}
+
+      {% if peli.virhe %}
+        <p class="error" id="error">{{ peli.virhe }}</p>
+      {% endif %}
+
+      {% if peli.valmis %}
+        <p id="game-state">Peli päättyi</p>
+        <p id="game-over">{{ peli.lopputulos }}</p>
+      {% else %}
+        <p id="game-state">Peli jatkuu</p>
+        <form action="{{ url_for('pelaa_siirto', peli_id=request.view_args.peli_id) }}" method="post">
+          <fieldset>
+            <legend>Pelaaja 1:n siirto</legend>
+            <label><input type="radio" name="ekan_siirto" value="k" id="first-k" required> Kivi</label>
+            <label><input type="radio" name="ekan_siirto" value="p" id="first-p"> Paperi</label>
+            <label><input type="radio" name="ekan_siirto" value="s" id="first-s"> Sakset</label>
+          </fieldset>
+
+          {% if peli.pelimuoto == "a" %}
+            <fieldset>
+              <legend>Pelaaja 2:n siirto</legend>
+              <label><input type="radio" name="tokan_siirto" value="k" id="second-k" required> Kivi</label>
+              <label><input type="radio" name="tokan_siirto" value="p" id="second-p"> Paperi</label>
+              <label><input type="radio" name="tokan_siirto" value="s" id="second-s"> Sakset</label>
+            </fieldset>
+          {% endif %}
+
+          <button type="submit" id="play-move">Pelaa kierros</button>
+        </form>
+      {% endif %}
+      <p><a href="{{ url_for('etusivu') }}">Aloita uusi peli</a></p>
+    {% endif %}
+  </main>
+</body>
+</html>

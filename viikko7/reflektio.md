@@ -1,0 +1,15 @@
+# Reflection – Week 7
+
+During this course, I learned how generative AI can be used as a practical tool in software development. I used AI for brainstorming, understanding unfamiliar concepts, writing code, debugging, testing, and reviewing my work. I also learned that AI is most useful when I understand what I am asking it to do and critically evaluate its suggestions.
+
+One of the most useful ways I used AI was with GitHub Copilot. I used it to help refine existing code, understand the structure of the project, and implement new features. For example, in the rock-paper-scissors project, I worked on refactoring the application and creating a web interface using Flask. AI helped me understand how different parts of the application worked together and identify possible improvements. However, I also learned that AI-generated code is not always correct. During the code review, an issue was identified in the advanced AI player's move-selection logic. I examined the problem and corrected the conditions myself.
+
+I also experimented with writing prompts for specific development tasks. I learned that clear instructions produce better results. It is important to explain the purpose of the task, describe the existing project structure, and specify what should not be changed. I found that asking AI to make only necessary changes was helpful because it reduced unnecessary modifications to working code.
+
+Another useful experience was creating a Playwright MCP configuration and a UI testing skill. This allowed me to use an AI assistant to interact with the browser and test the application's functionality. I tested all three game modes, checked that the scoring system worked, and verified that the game stopped accepting moves after a player won. This showed me how AI can assist with testing beyond simply generating code. At the same time, I understood that I still need to check the test results and make sure the tests cover the important requirements.
+
+The query-language assignment was another good learning experience. I implemented a parser that supports comparisons and logical operators. AI was useful for discussing the implementation and understanding operator precedence. However, I also wrote and ran automated tests to verify that the parser behaved correctly. Testing the required example queries helped me confirm that the implementation produced the expected results.
+
+Overall, the course changed how I think about AI-assisted programming. I no longer see AI only as a tool for generating code. It can also act as a brainstorming partner, reviewer, testing assistant, and learning resource. However, relying on it without understanding the output can introduce errors and make debugging more difficult.
+
+In the future, I want to continue using AI as part of my development workflow, while maintaining responsibility for the code I write. I think the most important skill is learning how to give clear instructions, evaluate AI suggestions critically, and independently verify that the final result works as intended.
